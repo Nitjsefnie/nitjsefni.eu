@@ -40,7 +40,9 @@ jobs:
       - name: Install pip-audit
         # A manifest, since Dependabot ignores run blocks. No pip upgrade:
         # it would be unaudited.
-        run: .github/scripts/retry.sh python -m pip install -r .github/workflows/requirements-pip-audit.txt
+        run: |
+          .github/scripts/retry.sh python -m pip install --only-binary=:all: \
+            -r .github/workflows/requirements-pip-audit.txt
 
       - name: Audit dependencies
         # One run per manifest: a hash-pinned one beside an un-hashed one
