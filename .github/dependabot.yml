@@ -29,5 +29,5 @@ updates:
       timezone: Etc/UTC
     open-pull-requests-limit: 5
     commit-message:
-      prefix: build
+      prefix: ci
       include: scope
