@@ -67,7 +67,7 @@ jobs:
       - name: Install zizmor
         id: install_zizmor
         run: |
-          .github/scripts/retry.sh python3 -m pip install --require-hashes --only-binary=:all: -r .github/workflows/requirements.txt
+          .github/scripts/retry.sh python3 -m pip install --require-hashes --only-binary=:all: -r .github/workflows/requirements-zizmor.txt
 
       - name: actionlint
         run: ./actionlint -color .github/workflows/*.yml
