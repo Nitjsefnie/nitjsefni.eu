@@ -72,9 +72,9 @@ Commit subjects follow the convention below. Scopes have no fixed list
 to check against.
 
 The site's only Python requirements are CI tools in `.github/workflows/`.
-The audit reads the locks there, including `requirements-pip-audit.txt`.
-It retries the whole install to cover transient errors such as HTTP 504
-that pip's own retry policy misses.
+The audit reads the requirements files there, including
+`requirements-pip-audit.txt`. It retries the whole install to cover
+transient errors such as HTTP 504 that pip's own retry policy misses.
 
 The actionlint job keeps curl's timeouts and empty-file check in
 `download.sh` and verifies the archive checksum before extraction.
