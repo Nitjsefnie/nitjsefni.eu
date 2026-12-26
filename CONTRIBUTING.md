@@ -63,6 +63,26 @@ resize the window, and check it in more than one browser. If your change
 touches layout, say in the PR which browsers and widths you actually looked
 at.
 
+## CI
+
+The required `gitleaks` job in `secrets.yml` also checks freshness. It
+already fetches the full history and runs on every pull request and push
+to main, so the comparison needs no second checkout or required check.
+Commit subjects follow the convention below. Scopes have no fixed list
+to check against.
+
+The site's only Python requirements are CI tools in `.github/workflows/`.
+The audit reads the locks there, including `requirements-pip-audit.txt`.
+It retries the whole install to cover transient errors such as HTTP 504
+that pip's own retry policy misses.
+
+The actionlint job keeps curl's timeouts and empty-file check in
+`download.sh` and verifies the archive checksum before extraction.
+`retry.sh` bounds the backoff when installing zizmor. There is no
+composite action to wrap with PyYAML. An audit error (exit 1) gets
+up to three attempts with waits of 15 and 30 seconds. A finding
+(exit 11–14) fails the job immediately.
+
 ## House style
 
 - Semantic HTML first; classes only where a selector genuinely needs one.

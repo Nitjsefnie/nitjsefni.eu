@@ -78,4 +78,11 @@ jobs:
         if: ${{ !cancelled() && steps.install_zizmor.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: zizmor --no-progress .github/workflows/
+        run: |
+          for attempt in 1 2 3; do
+            status=0
+            zizmor --no-progress .github/workflows/ || status=$?
+            if [ "$status" -ne 1 ] || [ "$attempt" -eq 3 ]; then exit "$status"; fi
+            echo "Attempt $attempt failed with an audit error. Retrying zizmor."
+            sleep $(( attempt * 15 ))
+          done
