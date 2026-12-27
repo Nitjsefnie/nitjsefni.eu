@@ -21,7 +21,7 @@ and writes the SVGs into `/widgets/` on this server.
 
 ## License
 
-The HTML/CSS source in this repo is MIT (do whatever, attribution appreciated).
+Licensed under [MITNC-1.1](LICENSE) (MIT + No Capture). It gives the MIT permissions to everyone except the AI labs its section 2 excludes, and is source-available, not OSI open source. Versions published under MIT stay under [MIT](LICENSES/MIT.txt).
 JetBrains Mono is under the SIL Open Font License 1.1, copyright The
 JetBrains Mono Project Authors; the licence text is in
 [`fonts/OFL.txt`](fonts/OFL.txt).
