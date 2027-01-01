@@ -97,7 +97,7 @@ up to three attempts with waits of 15 and 30 seconds. A finding
 Small and single-purpose. Include what changed and why, and a screenshot
 for anything visual. `fonts/` is JetBrains Mono under the SIL Open Font
 License 1.1, copyright The JetBrains Mono Project Authors (licence text in
-`fonts/OFL.txt`) — the source in this repo is MIT, and that split stays
+`fonts/OFL.txt`) — the source in this repo is MITNC-1.1, and that split stays
 as it is.
 
 Take the issue first by commenting `/claim` on it. The PR description
