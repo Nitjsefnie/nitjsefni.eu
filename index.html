@@ -180,7 +180,7 @@
     .whoami .v.accent { color: var(--gold); }
     .tree .k a, .contact .v a { color: var(--cyan); text-decoration: none; }
     .tree .k a:hover, .contact .v a:hover { color: var(--green); }
-    .contact .v .dim { color: var(--fg-dim); font-size: 11px; }
+    .contact .v .dim { color: var(--fg-dim); font-size: 12px; }
 
     /* tree glyphs: keep their spacing, keep them out of copy-paste */
     .tree .g {
@@ -270,7 +270,7 @@
     .widget-note {
       margin: 0.4rem 0 0;
       color: var(--comment);
-      font-size: 11px;
+      font-size: 12px;
     }
     .widget-note::before { content: "// "; }
 
@@ -286,9 +286,8 @@
     footer .key { color: var(--cyan); }
 
     /* Phones: a bit tighter, and let everything wrap; nothing locks layout width. */
-    @media (max-width: 480px) {
+    @media (max-width: 480px), (max-device-width: 480px) {
       body { padding: 1.5rem 1rem 2rem; font-size: 12.5px; }
-      .motd { font-size: 11px; }
       .whoami li, .tree li, .contact li { grid-template-columns: 1fr; gap: 0; }
       .whoami .k, .tree .k, .contact .k { color: var(--comment); display: block; }
       .whoami .v, .tree .v, .contact .v { display: block; padding-bottom: 0.4rem; }
@@ -297,9 +296,15 @@
       /* the collapsed grid puts each name on its own single line, so there is no
          row height left for a rail to continue down */
       .tree .c { display: none; }
+      /* a finger's height for a link, without moving a line */
+      .tree .k { overflow: visible; }
+      .tree .k a, .contact .v a { padding: 11px 0; }
       .prompt { gap: 0.3rem; flex-wrap: wrap; }
       .prompt .cmd { width: 100%; }
     }
+    /* Chrome's desktop-site mode ignores the viewport tag and lays a phone out
+       980px wide, every letter at 6px: give it back its own width. */
+    @media (max-device-width: 480px) and (min-width: 900px) { html { zoom: 2.4; } }
     /* Anything inside main breaks gracefully */
     main * { max-width: 100%; }
     .output, .links, .whoami, .tree, .contact, .widgets { overflow-wrap: anywhere; word-break: break-word; }
