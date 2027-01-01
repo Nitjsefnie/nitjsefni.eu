@@ -88,8 +88,8 @@ up to three attempts with waits of 15 and 30 seconds. A finding
 - Semantic HTML first; classes only where a selector genuinely needs one.
 - CSS custom properties for colours. Both light and dark schemes must work
   — the page follows `prefers-color-scheme`.
-- Each page is under 24 KiB. Keep it that way; a change that adds a lot of
-  weight needs to be worth it.
+- The landing page is about 32 KiB and the consulting page about 21 KiB. A
+  change that adds a lot of weight needs to be worth it.
 - No linter, no formatter. Match the surrounding file.
 
 ## Pull requests
